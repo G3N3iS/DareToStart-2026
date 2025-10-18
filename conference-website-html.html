@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BizConf 2024 - Business Innovation Conference</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Dare To Start 2026 - Business Innovation Conference</title>
     <style>
         * {
             margin: 0;
@@ -18,8 +17,11 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
         }
         
+        /* Brand Colors */
         .brand-navy {
             color: #222765;
         }
@@ -36,80 +38,466 @@
             background-color: #f29766;
         }
         
-        .hover-scale:hover {
-            transform: scale(1.05);
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
         }
         
-        .nav-link {
+        .container-narrow {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #222765;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #222765;
+            text-decoration: none;
             transition: opacity 0.3s;
+            text-transform: capitalize;
         }
         
-        .nav-link:hover {
-            opacity: 0.7;
-        }
-        
-        .active-link {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: #f29766;
         }
         
+        /* Hero Section */
+        .hero {
+            padding: 8rem 1.5rem 5rem;
+            background-color: #222765;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            transition: transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: #f29766;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 1.5rem;
+        }
+        
+        .section-alt {
+            background-color: #f9fafb;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #222765;
+        }
+        
+        .section-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f29766;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+        }
+        
+        /* Speaker Grid */
+        .speaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
         .speaker-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: box-shadow 0.3s;
         }
         
         .speaker-card:hover {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
         }
         
-        .resource-card {
-            transition: box-shadow 0.3s;
+        .speaker-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
         }
         
-        .resource-card:hover {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        .speaker-info {
+            padding: 1.5rem;
+        }
+        
+        .speaker-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #222765;
+            margin-bottom: 0.5rem;
+        }
+        
+        .speaker-title {
+            font-weight: 600;
+            color: #f29766;
+            margin-bottom: 0.25rem;
+        }
+        
+        .speaker-company {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 0.75rem;
+        }
+        
+        .speaker-bio {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        
+        /* Schedule */
+        .schedule-list {
+            max-width: 900px;
+            margin: 0 auto;
         }
         
         .schedule-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             transition: box-shadow 0.3s;
         }
         
         .schedule-item:hover {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .schedule-time {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #f29766;
+            margin-bottom: 0.5rem;
+        }
+        
+        .schedule-event {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #222765;
+            margin-bottom: 0.5rem;
+        }
+        
+        .schedule-speaker {
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Registration Form */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #222765;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #f29766;
+            box-shadow: 0 0 0 3px rgba(242, 151, 102, 0.1);
+        }
+        
+        .success-message {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        
+        .success-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            color: #10b981;
+        }
+        
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #047857;
+            margin-bottom: 0.5rem;
+        }
+        
+        .success-text {
+            color: #059669;
+        }
+        
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .resource-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            transition: box-shadow 0.3s;
+        }
+        
+        .resource-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .resource-info h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #222765;
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-meta {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .download-btn {
+            background-color: #f29766;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222765;
+            color: white;
+            padding: 3rem 1.5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            opacity: 0.9;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            opacity: 1;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.75;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
-<body class="bg-white text-gray-800">
+<body>
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white shadow-sm z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold brand-navy">
-                    BizConf 2024
-                </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="nav-link brand-navy capitalize">Home</a>
-                    <a href="#about" class="nav-link brand-navy capitalize">About</a>
-                    <a href="#speakers" class="nav-link brand-navy capitalize">Speakers</a>
-                    <a href="#schedule" class="nav-link brand-navy capitalize">Schedule</a>
-                    <a href="#register" class="nav-link brand-navy capitalize">Register</a>
-                    <a href="#resources" class="nav-link brand-navy capitalize">Resources</a>
-                </div>
-            </div>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Dare To Start 2026</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#speakers" class="nav-link">Speakers</a></li>
+                <li><a href="#schedule" class="nav-link">Schedule</a></li>
+                <li><a href="#register" class="nav-link">Register</a></li>
+                <li><a href="#resources" class="nav-link">Resources</a></li>
+            </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="pt-32 pb-20 px-6 bg-brand-navy">
-        <div class="max-w-7xl mx-auto text-center text-white">
-            <h1 class="text-5xl md:text-6xl font-bold mb-6">
-                Business Innovation Conference 2024
-            </h1>
-            <p class="text-xl md:text-2xl mb-4 opacity-90">
-                Shaping Tomorrow's Business Landscape
-            </p>
-            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8 text-lg">
-                <div class="flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Business Innovation Conference 2024</h1>
+            <p>Launching Careers, Creating Futures</p>
+            <div class="hero-info">
+                <div class="hero-info-item">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
                         <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -117,47 +505,43 @@
                     </svg>
                     <span>March 15-16, 2024</span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="hero-info-item">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg>
-                    <span>Convention Center, New York</span>
+                    <span>Katsira, Katsina State</span>
                 </div>
             </div>
-            <a href="#register" class="inline-block px-8 py-4 text-lg font-semibold rounded-lg bg-brand-coral text-white hover-scale" style="transition: transform 0.3s;">
-                Register Now
-            </a>
+            <a href="#register" class="btn btn-primary">Register Now</a>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-6 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold mb-8 text-center brand-navy">
-                About the Conference
-            </h2>
-            <div class="space-y-6 text-lg leading-relaxed text-gray-700">
-                <p>
+    <section id="about" class="section-alt">
+        <div class="container-narrow">
+            <h2 class="text-center">About the Conference</h2>
+            <div style="margin-top: 2rem;">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #4b5563;">
                     Join industry leaders, innovators, and visionaries for two days of insight, inspiration, 
                     and collaboration at the premier business conference of 2024.
                 </p>
-                <p>
-                    Our conference brings together over 500 professionals to explore cutting-edge strategies, 
+                <p style="font-size: 1.1rem; color: #4b5563;">
+                    Our conference brings together over 200 professionals to explore cutting-edge strategies, 
                     emerging technologies, and transformative ideas that are reshaping the business landscape.
                 </p>
-                <div class="grid md:grid-cols-3 gap-6 mt-12">
-                    <div class="text-center p-6">
-                        <div class="text-4xl font-bold mb-2 brand-coral">500+</div>
-                        <div class="text-gray-600">Attendees</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Attendees</div>
                     </div>
-                    <div class="text-center p-6">
-                        <div class="text-4xl font-bold mb-2 brand-coral">20+</div>
-                        <div class="text-gray-600">Expert Speakers</div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Expert Speakers</div>
                     </div>
-                    <div class="text-center p-6">
-                        <div class="text-4xl font-bold mb-2 brand-coral">15+</div>
-                        <div class="text-gray-600">Sessions</div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Sessions</div>
                     </div>
                 </div>
             </div>
@@ -165,64 +549,48 @@
     </section>
 
     <!-- Speakers Section -->
-    <section id="speakers" class="py-20 px-6">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold mb-4 text-center brand-navy">
-                Featured Speakers
-            </h2>
-            <p class="text-center text-gray-600 mb-12 text-lg">
-                Learn from industry pioneers and thought leaders
-            </p>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Speaker 1 -->
-                <div class="speaker-card bg-white rounded-lg overflow-hidden shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" 
-                         alt="Dr. Sarah Mitchell" 
-                         class="w-full h-64 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-1 brand-navy">Dr. Sarah Mitchell</h3>
-                        <p class="font-semibold mb-1 brand-coral">Chief Innovation Officer</p>
-                        <p class="text-sm text-gray-600 mb-3">TechVentures Global</p>
-                        <p class="text-sm text-gray-700">Leading expert in digital transformation and emerging technologies</p>
+    <section id="speakers">
+        <div class="container">
+            <h2 class="text-center">Featured Speakers</h2>
+            <p class="section-subtitle text-center">Learn from industry pioneers and thought leaders</p>
+            <div class="speaker-grid">
+                <div class="speaker-card">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Dr. Sarah Mitchell">
+                    <div class="speaker-info">
+                        <div class="speaker-name">Dr. Sarah Mitchell</div>
+                        <div class="speaker-title">Chief Innovation Officer</div>
+                        <div class="speaker-company">TechVentures Global</div>
+                        <div class="speaker-bio">Leading expert in digital transformation and emerging technologies</div>
                     </div>
                 </div>
                 
-                <!-- Speaker 2 -->
-                <div class="speaker-card bg-white rounded-lg overflow-hidden shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" 
-                         alt="James Chen" 
-                         class="w-full h-64 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-1 brand-navy">James Chen</h3>
-                        <p class="font-semibold mb-1 brand-coral">CEO & Founder</p>
-                        <p class="text-sm text-gray-600 mb-3">NextGen Solutions</p>
-                        <p class="text-sm text-gray-700">Pioneer in sustainable business practices and corporate strategy</p>
+                <div class="speaker-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="James Chen">
+                    <div class="speaker-info">
+                        <div class="speaker-name">James Chen</div>
+                        <div class="speaker-title">CEO & Founder</div>
+                        <div class="speaker-company">NextGen Solutions</div>
+                        <div class="speaker-bio">Pioneer in sustainable business practices and corporate strategy</div>
                     </div>
                 </div>
                 
-                <!-- Speaker 3 -->
-                <div class="speaker-card bg-white rounded-lg overflow-hidden shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop" 
-                         alt="Maria Rodriguez" 
-                         class="w-full h-64 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-1 brand-navy">Maria Rodriguez</h3>
-                        <p class="font-semibold mb-1 brand-coral">VP of Marketing</p>
-                        <p class="text-sm text-gray-600 mb-3">Global Brands Inc</p>
-                        <p class="text-sm text-gray-700">Award-winning marketing strategist with 15+ years of experience</p>
+                <div class="speaker-card">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop" alt="Maria Rodriguez">
+                    <div class="speaker-info">
+                        <div class="speaker-name">Maria Rodriguez</div>
+                        <div class="speaker-title">VP of Marketing</div>
+                        <div class="speaker-company">Global Brands Inc</div>
+                        <div class="speaker-bio">Award-winning marketing strategist with 15+ years of experience</div>
                     </div>
                 </div>
                 
-                <!-- Speaker 4 -->
-                <div class="speaker-card bg-white rounded-lg overflow-hidden shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" 
-                         alt="David Park" 
-                         class="w-full h-64 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-1 brand-navy">David Park</h3>
-                        <p class="font-semibold mb-1 brand-coral">Head of Product</p>
-                        <p class="text-sm text-gray-600 mb-3">Innovate Labs</p>
-                        <p class="text-sm text-gray-700">Product visionary specializing in user-centered design</p>
+                <div class="speaker-card">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" alt="David Park">
+                    <div class="speaker-info">
+                        <div class="speaker-name">David Park</div>
+                        <div class="speaker-title">Head of Product</div>
+                        <div class="speaker-company">Innovate Labs</div>
+                        <div class="speaker-bio">Product visionary specializing in user-centered design</div>
                     </div>
                 </div>
             </div>
@@ -230,22 +598,20 @@
     </section>
 
     <!-- Schedule Section -->
-    <section id="schedule" class="py-20 px-6 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold mb-12 text-center brand-navy">
-                Conference Schedule
-            </h2>
-            <div class="space-y-4">
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">8:00 AM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Registration & Welcome Coffee</div>
+    <section id="schedule" class="section-alt">
+        <div class="container">
+            <h2 class="text-center">Conference Schedule</h2>
+            <div class="schedule-list">
+                <div class="schedule-item">
+                    <div class="schedule-time">8:00 AM</div>
+                    <div class="schedule-event">Registration & Welcome Coffee</div>
                 </div>
                 
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">9:00 AM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Opening Keynote: The Future of Business</div>
-                    <div class="text-gray-600 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="schedule-item">
+                    <div class="schedule-time">9:00 AM</div>
+                    <div class="schedule-event">Opening Keynote: The Future of Business</div>
+                    <div class="schedule-speaker">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="9" cy="7" r="4"></circle>
                             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -255,11 +621,11 @@
                     </div>
                 </div>
                 
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">10:30 AM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Panel: Sustainable Growth Strategies</div>
-                    <div class="text-gray-600 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="schedule-item">
+                    <div class="schedule-time">10:30 AM</div>
+                    <div class="schedule-event">Panel: Sustainable Growth Strategies</div>
+                    <div class="schedule-speaker">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="9" cy="7" r="4"></circle>
                             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -269,16 +635,16 @@
                     </div>
                 </div>
                 
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">12:00 PM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Networking Lunch</div>
+                <div class="schedule-item">
+                    <div class="schedule-time">12:00 PM</div>
+                    <div class="schedule-event">Networking Lunch</div>
                 </div>
                 
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">1:30 PM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Workshop: Digital Marketing Trends</div>
-                    <div class="text-gray-600 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="schedule-item">
+                    <div class="schedule-time">1:30 PM</div>
+                    <div class="schedule-event">Workshop: Digital Marketing Trends</div>
+                    <div class="schedule-speaker">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="9" cy="7" r="4"></circle>
                             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -288,11 +654,11 @@
                     </div>
                 </div>
                 
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">3:00 PM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Innovation Showcase</div>
-                    <div class="text-gray-600 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="schedule-item">
+                    <div class="schedule-time">3:00 PM</div>
+                    <div class="schedule-event">Innovation Showcase</div>
+                    <div class="schedule-speaker">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="9" cy="7" r="4"></circle>
                             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -302,122 +668,104 @@
                     </div>
                 </div>
                 
-                <div class="schedule-item bg-white p-6 rounded-lg shadow-md">
-                    <div class="font-bold text-lg mb-1 brand-coral">4:30 PM</div>
-                    <div class="text-xl font-semibold mb-1 brand-navy">Closing Remarks & Networking</div>
+                <div class="schedule-item">
+                    <div class="schedule-time">4:30 PM</div>
+                    <div class="schedule-event">Closing Remarks & Networking</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Registration Section -->
-    <section id="register" class="py-20 px-6">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="text-4xl font-bold mb-4 text-center brand-navy">
-                Register Now
-            </h2>
-            <p class="text-center text-gray-600 mb-12 text-lg">
-                Secure your spot at this year's premier business event
-            </p>
+    <section id="register">
+        <div class="container">
+            <h2 class="text-center">Register Now</h2>
+            <p class="section-subtitle text-center">Secure your spot at this year's premier business event</p>
             
-            <div id="registrationForm" class="bg-white rounded-lg shadow-lg p-8">
-                <div class="space-y-6">
-                    <div>
-                        <label class="block text-sm font-semibold mb-2 brand-navy">Full Name *</label>
-                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-2 brand-navy">Email Address *</label>
-                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-2 brand-navy">Company *</label>
-                        <input type="text" id="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-2 brand-navy">Role/Title *</label>
-                        <input type="text" id="role" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
-                    </div>
-                    <button onclick="submitRegistration()" class="w-full py-4 text-lg font-semibold rounded-lg bg-brand-coral text-white hover-scale" style="transition: transform 0.3s;">
-                        Complete Registration
-                    </button>
+            <div id="registrationForm" class="form-container">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="name" required>
                 </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Company *</label>
+                    <input type="text" id="company" required>
+                </div>
+                <div class="form-group">
+                    <label>Role/Title *</label>
+                    <input type="text" id="role" required>
+                </div>
+                <button onclick="submitRegistration()" class="btn btn-primary" style="width: 100%;">
+                    Complete Registration
+                </button>
             </div>
             
-            <div id="successMessage" class="hidden bg-green-50 border-2 border-green-500 rounded-lg p-8 text-center">
-                <svg class="w-12 h-12 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div id="successMessage" class="success-message hidden">
+                <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-                <h3 class="text-2xl font-bold text-green-700 mb-2">Registration Successful!</h3>
-                <p class="text-green-600">Thank you for registering. Check your email for confirmation.</p>
+                <div class="success-title">Registration Successful!</div>
+                <p class="success-text">Thank you for registering. Check your email for confirmation.</p>
             </div>
         </div>
     </section>
 
     <!-- Resources Section -->
-    <section id="resources" class="py-20 px-6 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold mb-4 text-center brand-navy">
-                Conference Resources
-            </h2>
-            <p class="text-center text-gray-600 mb-12 text-lg">
-                Download materials and presentations
-            </p>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="resource-card bg-white p-6 rounded-lg shadow-md">
-                    <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold mb-2 brand-navy">Conference Guide 2024</h3>
-                            <p class="text-sm text-gray-600">PDF • 2.4 MB</p>
-                        </div>
-                        <button onclick="downloadResource('Conference Guide 2024')" class="p-3 rounded-lg bg-brand-coral hover-scale" style="transition: transform 0.3s;">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                        </button>
+    <section id="resources" class="section-alt">
+        <div class="container">
+            <h2 class="text-center">Conference Resources</h2>
+            <p class="section-subtitle text-center">Download materials and presentations</p>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-info">
+                        <h3>Conference Guide 2024</h3>
+                        <div class="resource-meta">PDF • 2.4 MB</div>
                     </div>
+                    <button onclick="downloadResource('Conference Guide 2024')" class="download-btn">
+                        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </button>
                 </div>
                 
-                <div class="resource-card bg-white p-6 rounded-lg shadow-md">
-                    <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold mb-2 brand-navy">Speaker Presentations</h3>
-                            <p class="text-sm text-gray-600">ZIP • 15.8 MB</p>
-                        </div>
-                        <button onclick="downloadResource('Speaker Presentations')" class="p-3 rounded-lg bg-brand-coral hover-scale" style="transition: transform 0.3s;">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                        </button>
+                <div class="resource-card">
+                    <div class="resource-info">
+                        <h3>Speaker Presentations</h3>
+                        <div class="resource-meta">ZIP • 15.8 MB</div>
                     </div>
+                    <button onclick="downloadResource('Speaker Presentations')" class="download-btn">
+                        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </button>
                 </div>
                 
-                <div class="resource-card bg-white p-6 rounded-lg shadow-md">
-                    <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold mb-2 brand-navy">Industry Report</h3>
-                            <p class="text-sm text-gray-600">PDF • 5.1 MB</p>
-                        </div>
-                        <button onclick="downloadResource('Industry Report')" class="p-3 rounded-lg bg-brand-coral hover-scale" style="transition: transform 0.3s;">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                        </button>
+                <div class="resource-card">
+                    <div class="resource-info">
+                        <h3>Industry Report</h3>
+                        <div class="resource-meta">PDF • 5.1 MB</div>
                     </div>
+                    <button onclick="downloadResource('Industry Report')" class="download-btn">
+                        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </button>
                 </div>
                 
-                <div class="resource-card bg-white p-6 rounded-lg shadow-md">
-                    <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold mb-2 brand-navy">Networking Directory</h3>
-                            <p class="text-sm text-gray-600">PDF • 1.2 MB</p>
-                        </div>
-                        <button onclick="downloadResource('Networking Directory')" class="p-3 rounded-lg bg-brand-coral hover-scale" style="transition: transform 0.3s;">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                        </button>
+                <div class="resource-card">
+                    <div class="resource-info">
+                        <h3>Networking Directory</h3>
+                        <div class="resource-meta">PDF • 1.2 MB</div>
                     </div>
+                    <button onclick="downloadResource('Networking Directory')" class="download-btn">
+                        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
